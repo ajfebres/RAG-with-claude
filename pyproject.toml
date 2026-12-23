@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rag-claude"
+version = "0.1.0"
+description = "RAG híbrido (vectorial + BM25) con el SDK de Anthropic, ejecutable por consola"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["rag", "bm25", "qdrant", "embeddings", "anthropic", "claude", "hybrid-search"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "anthropic>=2.23",
+    "bm25s>=0.3",
+    "fastembed>=0.10",
+    "numpy>=2.0",
+    "python-dotenv>=1.0",
+    "qdrant-client>=1.20",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff",
+    "mypy",
+]
+
+[project.urls]
+Repository = "https://github.com/ajfebres/RAG-with-claude"
+Issues = "https://github.com/ajfebres/RAG-with-claude/issues"
+
+[project.scripts]
+rag = "rag.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rag"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+
+[tool.mypy]
+files = ["src/rag"]
+python_version = "3.11"
+warn_unused_ignores = true
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["bm25s"]
+ignore_missing_imports = true

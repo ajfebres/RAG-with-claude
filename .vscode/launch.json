@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "RAG: ingest",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "rag",
+      "args": ["ingest"],
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "RAG: chat",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "rag",
+      "args": ["chat"],
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

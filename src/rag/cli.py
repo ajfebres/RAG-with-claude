@@ -4,7 +4,7 @@ import sys
 
 from .bm25 import BM25Index
 from .chat import Chat
-from .config import DATA_DIR
+from .config import DATA_DIR, LLM_MODEL
 from .context import build_context
 from .ingestor import Ingestor
 from .qdrant import QdrantIndex
@@ -62,7 +62,7 @@ def cmd_chat() -> int:
             chunks_ids = retriever.search(question)
             chunks = qdrant_index.retrieve(chunks_ids)
             print("\nRespuesta:\n")
-            chat = Chat()
+            chat = Chat(model=LLM_MODEL)
             message = build_context(chunks, question)
             chat.add_user_message(message)
             for fragment in chat.chat():

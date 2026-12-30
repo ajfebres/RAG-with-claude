@@ -20,4 +20,5 @@ EMBEDDING_DIM = 1024  # dimensión de EMBEDDING_MODEL; debe coincidir con él
 TOP_K_RETRIEVAL = 5   # candidatos por cada método (vectorial y BM25)
 
 # Generation
-MAX_TOKENS = 2048  # tokens máximos de salida por respuesta
+MAX_TOKENS = 8000  # tokens máximos de salida por respuesta
+LLM_MODEL = "claude-sonnet-5-5"  # modelo de lenguaje para generación de respuestas

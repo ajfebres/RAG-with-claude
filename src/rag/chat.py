@@ -15,8 +15,9 @@ SYSTEM_PROMPT = (
 
 
 class Chat:
-    def __init__(self):
+    def __init__(self, model:str):
         self.client = anthropic.Anthropic()
+        self.model = model
         self.messages: list[dict[str, Any]] = []
 
     def add_user_message(self, message: str | Message) -> None:
@@ -33,20 +34,32 @@ class Chat:
         }
         self.messages.append(assistant_message)
 
+    def text_from_message(self, message: Message):
+        return "\n".join(
+            [block.text for block in message.content if block.type == "text"]
+        )
+
     def chat(
-        self,
-        stop_sequences: list[str] | None = None,
-        tools: list[dict[str, Any]] | None = None,
-    ) -> Iterator[str]:
-        params: dict[str, Any] = {
-            "model": "claude-sonnet-5-5",
+            self,
+            stop_sequences=[],
+            tools=None,
+            thinking=False,
+            thinking_budget=1024,
+        ) -> Iterator[str]:
+        params = {
+            "model": self.model,
             "max_tokens": MAX_TOKENS,
             "messages": self.messages,
-            "system": SYSTEM_PROMPT
+            "system": SYSTEM_PROMPT,
+            "stop_sequences": stop_sequences,
         }
 
-        if stop_sequences:
-            params["stop_sequences"] = stop_sequences
+        if thinking:
+            params["thinking"] = {
+                "type": "enabled",
+                "budget_tokens": thinking_budget,
+            }
+
         if tools:
             params["tools"] = tools
 
